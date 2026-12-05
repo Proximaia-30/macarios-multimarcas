@@ -681,14 +681,29 @@ button, input, select, textarea { font: inherit; color: inherit; }
 if (matchMedia('(prefers-reduced-motion: no-preference)').matches && CSS.supports('animation-timeline: view()')) document.documentElement.setAttribute('data-8b-live', '');
 </script>
 <style>
+html,body{overflow-x:clip}
+#opening,#opening .op-night{overflow:clip}
 :root{--color-1:#141419;--color-2:#f2efe6;--color-3:#f2efe6;--color-4:#ffcc00;--color-5:#8a8a93;--color-6:#98958a}
 #opening .op-night,#thursdays,#footer,#navigation .nav-menu{background:#08080b}
 #makers{background:var(--color-1)}
+@media (max-width: 899px) {
+[data-8b-live] #rooms{margin-bottom:0;animation:none}
+[data-8b-live] #rooms .rm-track{display:grid;grid-template-columns:1fr;width:auto;height:auto;animation:none}
+[data-8b-live] #rooms .rm-col{width:auto;height:auto;min-height:0;border-left:0;border-bottom:1px solid var(--color-2);padding-top:44px;padding-bottom:36px}
+[data-8b-live] #rooms .rm-room{min-height:0;animation:none;--rooms-on:1}
+[data-8b-live] #rooms .rm-room__media{position:relative;left:auto;right:auto;bottom:auto;height:auto;aspect-ratio:4/3;margin-top:26px;border-radius:4px}
+[data-8b-live] #rooms .rm-room__media img{position:absolute;inset:0}
+[data-8b-live] #rooms .rm-room__strip{scale:1 1}
+[data-8b-live] #rooms .rm-room__media{height:52%}
+[data-8b-live] #rooms .rm-room__media img{filter:none}
+[data-8b-live] #rooms .rm-room__squiggle{top:52px;right:8%}
+[data-8b-live] #rooms .rm-end{min-height:0;padding-top:44px}
+}
 #navigation{background:#08080bd9;backdrop-filter:blur(10px)}
 .m-icon{color:#0b0b0c}
 .nav-mark img{height:34px;width:auto;display:block}
 .ilu{position:absolute;right:10px;bottom:10px;z-index:5;font-size:11px;color:#fff;background:#000a;padding:3px 8px;border-radius:99px;pointer-events:none}
-.op-night__media,.rm-room__media,.pl-media,.tr-media,.rp-frame,.th-media,.cl-shot__stick{position:relative}
+.op-night__media,.rm-room__media,.pl-media,.rp-frame,.th-media,.cl-shot__stick{position:relative}
 .mk-photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;list-style:none;padding:0 var(--space-2)}
 .mk-photos figure{margin:0;background:#1c1c22;border-radius:14px;overflow:hidden}
 .mk-photos img{width:100%;height:auto;display:block}
